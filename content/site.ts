@@ -26,7 +26,7 @@ export const site = {
     headline: "Turning data, business requirements, and technology into",
     headlineAccent: "actionable decisions.",
     valueProp:
-      "I work out what messy operational data actually supports — root cause analysis across a 31-step transaction pipeline, causal inference on promotion spend, delay propagation across 33.7M flight records — and then report it straight, including when the honest answer kills the headline number. Two years building production software before my analytics master's means I understand the systems the data comes from.",
+      "I work out what messy operational data actually supports: root cause analysis across a 31-step transaction pipeline, causal inference on promotion spend, delay propagation across 33.7M flight records. Then I report it straight, including when the honest answer kills the headline number. Two years building production software before my analytics master's means I understand the systems the data comes from.",
 
     /** Skill strip under the headline — makes the target unmistakable in ~5 seconds. */
     skills: [
