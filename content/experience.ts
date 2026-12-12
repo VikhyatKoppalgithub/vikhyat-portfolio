@@ -27,14 +27,13 @@ export const experience: Experience[] = [
       "Enterprise-scale root cause analysis on Azure telemetry, delivered directly to client decision makers.",
     highlights: [
       {
-        text: "Identified system errors across the entire 31-step EDI transaction pipeline by querying Azure telemetry with SQL in Databricks, then performed root cause analysis to surface recurring failure patterns.",
-        metric: "65K+ errors · 31-step pipeline",
+        text: "Identified 65K+ system errors across the entire 31 step EDI transaction pipeline by querying Azure telemetry data with SQL in Databricks, then performed root cause analysis to surface recurring failure patterns.",
       },
       {
         text: "Assessed operational trends and bottlenecks, translating findings into recommendations to improve system performance.",
       },
       {
-        text: "Built Excel models and SSRS reports ranking system issues by impact, guiding an AI predictive maintenance solution.",
+        text: "Built Excel models and SSRS reports to rank system issues by impact, guiding an AI predictive maintenance solution.",
       },
     ],
     stack: [

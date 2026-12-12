@@ -19,7 +19,7 @@ export const education: EducationEntry[] = [
     degree: "Bachelor of Engineering in Computer Science & Engineering",
     location: "Belagavi, India",
     period: "Jun 2019 – Jul 2023",
-    gpa: "3.38 / 4.00",
+    gpa: "3.58 / 4.00",
     coursework: [
       "Data Analytics",
       "AI & Machine Learning",

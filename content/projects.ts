@@ -25,46 +25,44 @@ export const projects: Project[] = [
     slug: "cloud-telemetry-rca",
     title: "Azure Telemetry Root Cause Analysis",
     tagline:
-      "225M+ log entries a day, and the ops team only learned about failures after they had cascaded. I found where the money and the failures actually were.",
+      "225M+ log entries a day, and the ops team only learned about failures after they had cascaded. I turned an undifferentiated error count into named causes, ranked by what to fix first.",
     context: "PartnerLinQ · Data Analyst Intern",
     period: "Jan 2026 – May 2026",
     category: "Data Analysis · Root Cause Analysis",
     kind: "Professional",
     headlineMetrics: [
       { value: "225M+", label: "daily log entries analyzed" },
-      { value: "12.4M RU", label: "projected monthly Cosmos DB waste" },
       { value: "65K+", label: "system errors mapped to causes" },
+      { value: "31", label: "pipeline steps covered end to end" },
     ],
     problem:
       "A B2B integration platform ran EDI transaction pipelines for logistics partners on Azure — Cosmos DB, Service Bus, and Azure Functions behind a 31-step pipeline. Failures didn't surface immediately, they compounded: a throughput throttle became a timeout, a timeout became a stuck transaction, and a stuck transaction became a 2am support ticket. The tooling was reactive by design, alerting when transactions failed rather than when the conditions for failure were forming. The problem was never a shortage of data — it was that 225M+ daily log entries contained no usable signal ahead of the noise.",
     dataset:
-      "Production Azure telemetry across the EDI transaction pipeline — 225M+ daily log entries covering transaction volume, step-level latencies, failure records, and Cosmos DB request-unit consumption.",
+      "Production Azure telemetry across the EDI transaction pipeline — 225M+ daily log entries covering transaction volume, step-level latencies, and failure records, queried with SQL in Databricks.",
     approach: [
-      "Wrote SQL against raw telemetry to quantify Cosmos DB request-unit consumption and isolate where provisioned throughput was being exhausted without corresponding transaction value.",
+      "Queried raw Azure telemetry with SQL in Databricks to pull 65,000+ system errors out of the noise across the entire 31-step pipeline, then ran root cause analysis to resolve them into recurring failure patterns.",
       "Mapped failure patterns and process bottlenecks across the 31-step pipeline, grouping an undifferentiated error count into recurring, nameable causes tied to specific steps and partners.",
-      "Ranked findings by remediation impact so engineering effort could go to the largest contributors first rather than to whichever alert fired most recently.",
+      "Built Excel models and SSRS reports ranking system issues by operational impact, so engineering effort went to the largest contributors first rather than to whichever alert fired most recently.",
       "Translated the operational findings into functional requirements for the AI-driven predictive maintenance system the practicum team went on to build — defining what the detection layer needed to watch, which conditions justified escalation, and what a recommendation had to cite to be actionable.",
       "Presented to client decision makers through structured stakeholder reviews, framing analytical findings against business priorities rather than as a metrics dump.",
     ],
     stack: [
       "SQL",
+      "Databricks",
       "Azure (Cosmos DB, Service Bus, Functions)",
-      "Azure Telemetry Analysis",
+      "Excel",
+      "SSRS",
       "Root Cause Analysis",
       "Requirements Elicitation",
       "Stakeholder Reporting",
     ],
     results: [
-      {
-        value: "12.4M RU",
-        label: "projected monthly waste identified",
-        note: "Cosmos DB request-unit exhaustion",
-      },
       { value: "65K+", label: "system errors mapped", note: "grouped into recurring failure patterns" },
+      { value: "31 steps", label: "pipeline covered end to end", note: "errors tied to specific steps and partners" },
       { value: "On schedule", label: "predictive maintenance solution", note: "requirements delivered to spec" },
     ],
     businessImpact:
-      "Gave the client something they did not have: a defensible number attached to a known problem, broken down by cause and ordered by what to fix first. Quantifying request-unit exhaustion turned \"our cloud costs feel high\" into a specific, addressable figure — 12.4M RU a month in projected resource waste, recoverable once the failure conditions were caught before they cascaded. The analysis then became the requirements baseline for the predictive maintenance system, so the findings didn't stop at a slide deck. My contribution was the analysis and the requirements; the detection and agent system itself was built by my practicum partner.",
+      "Gave the client something they did not have: 65,000+ errors that had been treated as background noise, resolved into named, recurring causes tied to specific pipeline steps and partners, and then ordered by operational impact so there was a defensible answer to \"what do we fix first?\". The analysis became the requirements baseline for the AI predictive maintenance system the practicum team went on to build, so the findings didn't stop at a slide deck. My contribution was the analysis and the requirements; the detection and agent system itself was built by my practicum partner.",
     diagram: "rca",
     links: {},
   },
@@ -358,103 +356,6 @@ export const projects: Project[] = [
       "Moved marketing from one-size-fits-all to segment-specific targeting, and moved reporting from request-driven to self-serve. The second change compounds: every hour not spent rebuilding the same report is an hour available for the next analysis.",
     diagram: "segmentation",
     links: {},
-  },
-
-  {
-    slug: "ai-marketing-budget-agent",
-    title: "AI-Powered Marketing Budget Allocation Agent",
-    tagline:
-      "An agent that decides where the weekly ad budget goes — and can prove the split is optimal, not just plausible.",
-    context: "Purdue University · Daniels School of Business",
-    period: "2025 – 2026",
-    category: "Marketing Analytics · Optimization",
-    kind: "Academic",
-    headlineMetrics: [
-      { value: "+162%", label: "projected conversion lift" },
-      { value: "132K+", label: "rows of eCommerce data" },
-      { value: "KKT", label: "verified optimal solution" },
-    ],
-    problem:
-      "Weekly digital marketing budgets are usually split by habit — last quarter's allocation, adjusted by instinct. With five years of eCommerce history sitting unused, the question was whether an agent could make that call better than a rule of thumb, and whether it could show its answer was actually optimal rather than merely confident.",
-    dataset:
-      "Five years of eCommerce marketing and conversion history — 132,000+ rows of weekly spend and performance data.",
-    approach: [
-      "Framed weekly budget allocation as a constrained optimization problem: maximize conversions subject to a fixed total spend across channels.",
-      "Used Bayesian Optimization to search the allocation space efficiently, rather than brute-forcing a high-dimensional grid of possible splits.",
-      "Verified the solver's output against the Karush-Kuhn-Tucker (KKT) conditions — so the recommended allocation carries a mathematical optimality guarantee under the budget constraint, instead of being the best option the search happened to sample.",
-      "Wrapped the system in a Gemini LLM interface so a stakeholder can ask in plain language and get back both the allocation and the reasoning behind it.",
-    ],
-    stack: [
-      "Python",
-      "Bayesian Optimization",
-      "KKT / Constrained Optimization",
-      "SciPy",
-      "scikit-learn",
-      "Google Gemini",
-      "Streamlit",
-      "Plotly",
-    ],
-    results: [
-      { value: "+162%", label: "projected conversion lift", note: "vs. baseline allocation" },
-      { value: "132K+", label: "rows processed", note: "5 years of weekly history" },
-      { value: "KKT", label: "optimality verified", note: "not just sampled-best" },
-    ],
-    businessImpact:
-      "Turns a recurring judgment call into a repeatable, auditable decision. The KKT verification is the part that matters commercially: it separates an agent whose recommendation you can act on from one whose output you have to independently double-check. That distinction is the difference between an LLM demo and a system a marketing team can actually put in the loop.",
-    diagram: "agent",
-    links: {
-      github:
-        "https://github.com/VikhyatKoppalgithub/AI-Powered-Marketing-Budget-Allocation-Agent",
-      demo: "https://mmm-agent-vikhyat.streamlit.app",
-    },
-  },
-
-  {
-    slug: "ai-data-analyst",
-    title: "AI Data Analyst — Hybrid Verified Agent",
-    tagline:
-      "Upload a messy spreadsheet, ask a business question, and get an answer whose every number was computed and checked — not generated.",
-    context: "Personal project · runs fully local",
-    period: "2026",
-    category: "Analytics Automation · AI",
-    kind: "Personal",
-    headlineMetrics: [
-      { value: "98%", label: "on a 306-assertion eval" },
-      { value: "1.1M", label: "payroll rows stress-tested" },
-      { value: "$0.00", label: "per query — no API key" },
-    ],
-    problem:
-      "Language models cannot do arithmetic reliably, and they hide it well. Asked to split a 16% revenue decline across two segments, qwen2.5-coder:14b answered 13pp and 3pp — the true values were 15.4pp and 0.61pp, wrong by 5x on the smaller one and neatly back-fitted to sum to 16. Asked for a correlation, it reported −0.1468 with a confident interpretation attached, before any code had run. The real value was −0.0033: no relationship at all.",
-    dataset:
-      "Two synthetic fixtures built to have known ground truth — 9,596 rows of retail sales (revenue falling 16.1%) and 37,166 support tickets (SLA breaches rising 48.4%) — each seeded with a decoy slice that moves dramatically but explains almost nothing. Later hardened against two real government exports — New Zealand's Annual Enterprise Survey and NYC's Citywide Payroll, the second of which stress-tested the pipeline at 1.1M rows.",
-    approach: [
-      "Profile rather than dump: the raw rows never reach the model. A 37,000-row file is rendered into roughly 580 tokens carrying dtypes, semantic types where they disagree with storage, null and duplicate counts, cardinality, and trap flags — an int64 ticket_id is reported as 'numeric but reads as an identifier — do not aggregate'.",
-      "Split answering into two paths with different guarantees, and surface the difference instead of blending it: a deterministic contribution engine whose arithmetic is exact and reconciled, and a sandboxed code path that runs model-written Python and iterates on real tracebacks.",
-      "Make the arithmetic self-checking. Contributions are computed as a share of the total change, so they must sum to that total — if they don't, the grouping is silently dropping rows. This also guards against the classic error of reporting the largest percentage move instead of the largest actual contributor.",
-      "Refuse prose until something has actually executed. The code loop discards an answer if the model tries to respond without a successful run; a failed execution doesn't count.",
-      "Grade it deterministically: 16 cases across 2 datasets, 102 assertions, no model judging another model — so a score is reproducible and free to produce. Assertions are grouped into routing, interpretation, correctness, and communication, which separates reading the question from deciding how to answer it from reporting honestly.",
-    ],
-    stack: [
-      "Python",
-      "Ollama · qwen2.5-coder",
-      "pandas",
-      "Streamlit",
-      "pytest",
-      "Sandboxed Execution",
-      "Deterministic Evals",
-    ],
-    results: [
-      { value: "98%", label: "eval score", note: "301/306 assertions · qwen2.5-coder:14b" },
-      { value: "0.6 pp", label: "standard deviation", note: "across three full passes" },
-      { value: "$0.00", label: "cost per query", note: "96 runs, 53 min, local only" },
-    ],
-    businessImpact:
-      "The value isn't that it answers questions — it's that it tells you which answers you can trust. Verified arithmetic and model-written code are labelled differently rather than presented with equal confidence, which is the difference between a tool an analyst can put in front of a stakeholder and one they have to re-check by hand. Running locally also removes the per-query cost and the data-leaves-the-building problem that blocks most LLM tooling in regulated settings.",
-    diagram: "hybrid",
-    links: {
-      github: "https://github.com/VikhyatKoppalgithub/AI_DATA_ANALYST_HYBRID_AGENT",
-      demo: "https://aidataanalysthybridagent.streamlit.app",
-    },
   },
 
   {
