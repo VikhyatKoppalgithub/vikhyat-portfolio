@@ -83,7 +83,7 @@ export const site = {
   workAuthorization: "U.S. Citizen — authorized to work in the United States",
 
   links: {
-    linkedin: "https://www.linkedin.com/in/vikhyat-koppal-843303220",
+    linkedin: "https://www.linkedin.com/in/vikhyat-yashvanth-koppal-843303220",
     github: "https://github.com/VikhyatKoppalgithub",
   },
 
@@ -137,9 +137,9 @@ export const site = {
  */
 export const impactStats = [
   {
-    value: "12.4M RU",
-    label: "projected monthly Cosmos DB waste identified",
-    note: "SQL root cause analysis · PartnerLinQ",
+    value: "65K+",
+    label: "system errors mapped to recurring causes",
+    note: "31-step EDI pipeline · SQL in Databricks · PartnerLinQ",
   },
   {
     value: "33.7M",
@@ -161,8 +161,8 @@ export const impactStats = [
 /** About section. Narrative, not a resume restatement. */
 export const about = {
   paragraphs: [
-    "I analyze operational data to find the expensive problems hiding inside it, then turn what I find into requirements, dashboards, and recommendations that a business can actually act on. Most recently that meant root cause analysis on Azure telemetry at PartnerLinQ, where SQL across 225M+ daily log entries mapped 65,000+ system errors to recurring causes across a 31-step EDI transaction pipeline and identified 12.4M Cosmos DB request units a month in projected resource waste.",
-    "I got here from the other side. I spent two years as a software engineer at Versa Networks translating requirements from product managers into shipped features, migrating an enterprise platform from Backbone.js to React, and reviewing pull requests. That taught me how systems fail, how developers estimate, and why requirements go wrong. I then went to Purdue's Daniels School of Business for a Master of Science in Business Analytics and Information Management to learn the business half properly.",
+    "I analyze operational data to find the expensive problems hiding inside it, then turn what I find into requirements, dashboards, and recommendations that a business can actually act on. Most recently that meant root cause analysis at PartnerLinQ, where querying Azure telemetry with SQL in Databricks surfaced 65,000+ system errors across a 31-step EDI transaction pipeline and resolved them into recurring failure patterns, then ranked those patterns by business impact in Excel and SSRS so the client knew what to fix first.",
+    "I got here from the other side. I spent two years at Versa Networks building the analytics surface of an enterprise network platform — dashboards for traffic, bandwidth, latency and packet loss across 10,000+ clients, and the unglamorous work of validating every figure against its source so the KPIs could be trusted. That taught me how systems fail, how developers estimate, and why requirements go wrong. I then went to Purdue's Daniels School of Business for a Master of Science in Business Analytics and Information Management to learn the business half properly.",
     "The combination is the point. I can sit in a stakeholder review and a sprint planning session and be useful in both, because I have done both jobs. And when a problem needs more than a dashboard, I can build the thing myself, whether that is an optimization model, an AI system, or automated analysis, rather than writing a ticket and waiting.",
   ],
   interests: [

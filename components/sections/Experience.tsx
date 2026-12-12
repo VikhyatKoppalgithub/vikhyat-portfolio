@@ -63,10 +63,15 @@ export function Experience() {
                       </h3>
                       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                         <span className="font-medium text-accent">{role.company}</span>
-                        <span className="inline-flex items-center gap-1 text-xs text-fg-subtle">
-                          <MapPin size={11} aria-hidden="true" />
-                          {role.location}
-                        </span>
+                        {/* Some roles have never carried a location on the
+                            resume; without this guard they render a bare pin
+                            icon followed by nothing. */}
+                        {role.location ? (
+                          <span className="inline-flex items-center gap-1 text-xs text-fg-subtle">
+                            <MapPin size={11} aria-hidden="true" />
+                            {role.location}
+                          </span>
+                        ) : null}
                       </div>
                     </div>
 

@@ -11,16 +11,15 @@ import type { Experience } from "./types";
  * changes, change this file in the same pass — the hero links straight to the
  * PDF, so a recruiter can read both within about ten seconds of each other.
  *
- * One deliberate exception: the Versa role reads "Software Engineer (Technical
- * Analyst)" here and on LinkedIn, while the resume shortens it to "Technical
- * Analyst" to save a line. That divergence is intentional — do not "correct"
- * this back to match the PDF.
+ * NOTE(vikhyat): the Dec 2026 resume dropped locations from the header line.
+ * The ones kept here come from earlier versions and are still correct; First
+ * Floor is blank because it has never appeared on a resume with a location.
  */
 
 export const experience: Experience[] = [
   {
     company: "PartnerLinQ",
-    role: "Data Analyst — Industry Practicum",
+    role: "Data Analyst Intern",
     location: "Cranbury, NJ",
     period: "Jan 2026 – May 2026",
     track: "analytics",
@@ -28,56 +27,85 @@ export const experience: Experience[] = [
       "Enterprise-scale root cause analysis on Azure telemetry, delivered directly to client decision makers.",
     highlights: [
       {
-        text: "Performed root cause analysis on Azure telemetry using SQL, identifying monthly Cosmos DB request units in projected resource waste and mapping system errors to recurring causes across a 31-step EDI transaction pipeline.",
-        metric: "12.4M RU/mo · 65K+ errors",
+        text: "Identified system errors across the entire 31-step EDI transaction pipeline by querying Azure telemetry with SQL in Databricks, then performed root cause analysis to surface recurring failure patterns.",
+        metric: "65K+ errors · 31-step pipeline",
       },
       {
-        text: "Ranked pipeline failure patterns and process bottlenecks by operational impact using Excel, presenting prioritized fixes to client decision makers through structured stakeholder reviews.",
+        text: "Assessed operational trends and bottlenecks, translating findings into recommendations to improve system performance.",
       },
       {
-        text: "Translated error-cause mapping and Cosmos DB usage analysis into functional requirements for an AI-driven predictive maintenance solution, delivered on schedule.",
+        text: "Built Excel models and SSRS reports ranking system issues by impact, guiding an AI predictive maintenance solution.",
       },
     ],
     stack: [
       "SQL",
+      "Databricks",
+      "Azure Telemetry",
       "Excel",
-      "Azure · Cosmos DB",
+      "SSRS",
       "Root Cause Analysis",
-      "Requirements Elicitation",
-      "Stakeholder Management",
     ],
   },
 
   {
     company: "Versa Networks",
-    role: "Software Engineer (Technical Analyst)",
+    role: "Software Engineer – Analytics Platform",
     location: "Bangalore, India",
     period: "Jul 2023 – Jul 2025",
     track: "engineering",
     summary:
-      "Two years shipping production features on an enterprise platform — the engineering credibility behind the analytics work.",
+      "Two years building the analytics surface of an enterprise network platform — dashboards, KPI accuracy, and the data behind them.",
     highlights: [
       {
-        text: "Built production UI features that surfaced device and traffic data from REST APIs, delivered in Agile sprints alongside product managers, QA, and designers.",
-        metric: "15+ features",
+        text: "Developed interactive dashboards for Versa Director and Versa Analytics using Highcharts, Chart.js, and Apache ECharts, visualizing network traffic, bandwidth utilization, latency, and packet loss.",
+        metric: "10,000+ clients served",
       },
       {
-        text: "Migrated application modules from Backbone.js to React, reducing technical debt and improving the maintainability and scalability of an enterprise platform.",
-        metric: "20+ modules",
+        text: "Validated dashboard data against source datasets, ensuring accurate KPI reporting and consistent network metric visualization.",
       },
       {
-        text: "Maintained GitLab CI build pipelines with automated tests, reviewed pull requests, and cut lint errors by enforcing ESLint standards across the codebase.",
-        metric: "90+ PRs · 80% fewer lint errors",
+        text: "Translated stakeholder requirements into dashboards supporting SLA compliance, application performance, and monitoring.",
+      },
+      {
+        text: "Aggregated thousands of daily telemetry records, calculating performance averages to support network trend analysis.",
       },
     ],
     stack: [
-      "React",
-      "Backbone.js",
+      "Highcharts",
+      "Chart.js",
+      "Apache ECharts",
       "JavaScript",
-      "REST APIs",
-      "GitLab CI",
-      "ESLint",
-      "Agile / Scrum",
+      "KPI Reporting",
+      "Data Validation",
+    ],
+  },
+
+  {
+    company: "First Floor",
+    role: "Business Analyst Intern",
+    location: "",
+    period: "Mar 2023 – Jun 2023",
+    track: "analytics",
+    summary:
+      "Requirements and UAT on a live product — the business-analysis half of the job, before the analytics.",
+    highlights: [
+      {
+        text: "Gathered requirements for Zameen Square workflows, documenting user stories, acceptance criteria, and functional specifications.",
+        metric: "4 workflows",
+      },
+      {
+        text: "Analyzed business processes, identified workflow gaps, and prepared ad hoc reports to support stakeholder decisions.",
+      },
+      {
+        text: "Supported UAT, executed functional test cases, logged defects, and retested fixes through closure.",
+      },
+    ],
+    stack: [
+      "Requirements Gathering",
+      "User Stories",
+      "Acceptance Criteria",
+      "UAT",
+      "Defect Tracking",
     ],
   },
 
@@ -91,11 +119,11 @@ export const experience: Experience[] = [
       "First analytics role — clustering, dashboards, and the data preparation underneath both.",
     highlights: [
       {
-        text: "Segmented customers into behavioral groups using K-means clustering in Python, informing targeted marketing recommendations for business stakeholders.",
+        text: "Segmented customers into behavioral groups using K-Means clustering in Python, informing targeted marketing strategies.",
         metric: "4 segments",
       },
       {
-        text: "Designed Tableau dashboards that improved stakeholder reporting efficiency through self-serve data visualization.",
+        text: "Designed Tableau dashboards tracking KPIs that improved stakeholder reporting efficiency.",
         metric: "3 dashboards · 25% efficiency gain",
       },
       {

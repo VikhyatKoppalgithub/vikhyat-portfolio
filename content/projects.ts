@@ -26,7 +26,7 @@ export const projects: Project[] = [
     title: "Azure Telemetry Root Cause Analysis",
     tagline:
       "225M+ log entries a day, and the ops team only learned about failures after they had cascaded. I found where the money and the failures actually were.",
-    context: "PartnerLinQ · Industry Practicum",
+    context: "PartnerLinQ · Data Analyst Intern",
     period: "Jan 2026 – May 2026",
     category: "Data Analysis · Root Cause Analysis",
     kind: "Professional",
@@ -183,6 +183,145 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/VikhyatKoppalgithub/Flight-Delay-Analytics",
       demo: "https://vikhyatkoppalgithub.github.io/Flight-Delay-Analytics/dashboards/",
+    },
+  },
+
+  {
+    slug: "customer-churn-analysis",
+    title: "OTT Churn Analysis & Customer Intelligence",
+    tagline:
+      "Who churns, why, and when they enter the danger zone — with the model honest about how little data it had.",
+    context: "Personal project \u00b7 SQLite + Python",
+    period: "2026",
+    category: "Churn Analytics \u00b7 Retention",
+    kind: "Personal",
+    headlineMetrics: [
+      { value: "28.6%", label: "overall churn rate" },
+      { value: "6.7x", label: "monthly vs. annual contract churn" },
+      { value: "$2,047", label: "CLTV erosion quantified" },
+    ],
+    problem:
+      "In a crowded streaming market, keeping subscribers matters more than acquiring them. Knowing the headline churn rate is not actionable on its own \u2014 the business needs to know which segment is leaving, what precedes the decision, and how much warning there is, so retention effort lands before the cancellation rather than after it.",
+    dataset:
+      "An OTT subscription database in SQLite with three tables joined on customer id: customer demographics, subscription records (contract type, renewal and cancellation dates, monthly charges, CLTV, churn score), and support history (complaints, escalations, CSAT). The dataset holds only 21 customers, which is the central limitation of the whole analysis and is treated as such rather than hidden.",
+    approach: [
+      "Load the source Excel into SQLite and query it into pandas, so the analysis runs against a database rather than a spreadsheet.",
+      "Engineer the fields the raw tables do not carry: tenure, churn flag, customer age, and the per-customer rates the KPIs are built from.",
+      "Cut churn by plan, contract, state and month, and pair it with support history \u2014 which is where the actionable signal turned out to be.",
+      "Build a logistic regression that predicts churn from information known BEFORE cancellation. Cancellation date and reason, tenure-to-cancellation and CLTV are excluded as leakage; the dataset's own churn_score is held out as a benchmark rather than used as a feature.",
+      "Validate with leave-one-out cross-validation, because 21 rows cannot support a holdout split \u2014 and report the result as a demonstration of method, not as a production-ready score.",
+    ],
+    stack: [
+      "Python",
+      "pandas",
+      "NumPy",
+      "SQL",
+      "SQLite",
+      "scikit-learn",
+      "Matplotlib",
+      "Seaborn",
+    ],
+    results: [
+      { value: "28.6%", label: "churn rate", note: "71.4% retention \u00b7 ~18% of revenue" },
+      { value: "55.6%", label: "monthly-contract churn", note: "vs. 8.3% on annual \u2014 6.7x higher" },
+      { value: "0 \u2013 39 days", label: "complaint-to-cancellation window", note: "every churner complained first" },
+    ],
+    businessImpact:
+      "The useful finding is not the churn rate, it is the lead time: every churner complained between 0 and 39 days before cancelling, which turns a support ticket into a retention trigger. Contract type is the other lever \u2014 monthly subscribers churn 6.7x more than annual ones, so migration offers have a measurable target. The honest caveat is stated in the project itself: with 21 customers the model's scores are optimistic, and it stands as a demonstration of leakage-controlled method until it runs on a larger dataset.",
+    links: {
+      github: "https://github.com/VikhyatKoppalgithub/Customer_Churn_Analysis",
+    },
+  },
+
+  {
+    slug: "supply-chain-risk-analytics",
+    title: "Supply Chain Risk Analytics",
+    tagline:
+      "Where deliveries fail, what it costs, and which orders to flag before they go late.",
+    context: "Personal project \u00b7 DataCo supply chain data",
+    period: "2026",
+    category: "Operations Analytics \u00b7 Risk",
+    kind: "Personal",
+    headlineMetrics: [
+      { value: "180K+", label: "supply chain records examined" },
+      { value: "54.71%", label: "late delivery rate" },
+      { value: "$2.1M", label: "profit identified as at risk" },
+    ],
+    problem:
+      "A late delivery is only expensive if you know which ones will be late while there is still time to act. Reporting the delay rate after the fact tells an operations team nothing it can use; the question is where the delay concentrates and whether an order can be flagged as high-risk at the point it is placed.",
+    dataset:
+      "The DataCo Smart Supply Chain dataset \u2014 180,000+ order records (~91 MB) covering delivery performance, profitability, region, segment, shipping mode, order status, payment type and department, with a companion file describing every column.",
+    approach: [
+      "Engineer the features the raw order table does not carry: processing time, realised delay, a profitability flag, and order time features for month, weekday and hour.",
+      "Locate the bottleneck rather than the average: cut delay and profitability by region, segment, shipping mode, order status, payment type and department, then explore the regions that stand out.",
+      "Analyse delay by time of month, weekday and hour, so the pattern separates systemic capacity problems from scheduling ones.",
+      "Predict late delivery with a Random Forest, grouping the train/test split by order id so rows from the same order cannot leak across the split, with frequency encoding for high-cardinality fields and SMOTE for class imbalance.",
+    ],
+    stack: [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "imbalanced-learn (SMOTE)",
+      "Matplotlib",
+      "Seaborn",
+    ],
+    results: [
+      { value: "54.71%", label: "delay rate", note: "with the bottlenecks located by segment" },
+      { value: "$2.1M", label: "profit at risk", note: "attached to the delayed orders" },
+      { value: "74% / 78%", label: "accuracy / precision", note: "Random Forest, order-grouped split" },
+    ],
+    businessImpact:
+      "Turns a delay statistic into an operational control. Attaching $2.1M of at-risk profit to the delay rate gives the problem a size a business can weigh against the cost of fixing it, and the bottleneck breakdown says where to spend first. The model's value is the 78% precision specifically \u2014 when a flag costs intervention effort, precision is what decides whether anyone trusts the flag, and grouping the split by order id means that number is not inflated by rows of the same order sitting on both sides.",
+    links: {
+      github: "https://github.com/VikhyatKoppalgithub/Supply-Chain-Risk-Analytics-",
+    },
+  },
+
+  {
+    slug: "customer-shopping-behavior",
+    title: "Customer Shopping Behavior Analysis",
+    tagline:
+      "Retail loyalty and revenue drivers in SQL and Power BI \u2014 including the confound that makes one headline finding unusable.",
+    context: "Personal project \u00b7 PostgreSQL + Power BI",
+    period: "2026",
+    category: "Retail Analytics \u00b7 BI",
+    kind: "Personal",
+    headlineMetrics: [
+      { value: "3,900", label: "transactions analyzed in PostgreSQL" },
+      { value: "80%", label: "of customers are loyal repeat buyers" },
+      { value: "10", label: "business questions answered in SQL" },
+    ],
+    problem:
+      "How can a retailer use consumer shopping data to identify trends, improve engagement, and target marketing and product strategy? The practical difficulty is that the obvious cuts of this data \u2014 revenue by gender, effect of discounts \u2014 are entangled with each other, so the analysis has to establish which findings can actually carry a decision.",
+    dataset:
+      "customer_shopping_behavior.csv \u2014 3,900 rows by 18 columns, covering demographics (age, gender, location), purchase details (item, category, amount, size, colour, season) and behaviour (review rating, subscription, shipping type, discount, previous purchases, payment method, purchase frequency).",
+    approach: [
+      "Clean and prepare in Python: fill 37 missing review ratings with each category's median, standardise column names, and engineer age_group from age quartiles plus purchase_frequency_days.",
+      "Drop promo_code_used after confirming it always matches discount_applied \u2014 a duplicate column that would otherwise double-count the same effect.",
+      "Load the cleaned table into PostgreSQL and answer 10 business questions with CTEs, window functions and conditional aggregation rather than in the notebook, so the logic is reproducible in the database.",
+      "Build an interactive Power BI dashboard with Power Query and DAX, and write up findings and recommendations for stakeholders.",
+    ],
+    stack: [
+      "Python",
+      "pandas",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "SQL (CTEs, Window Functions)",
+      "Power BI",
+      "Power Query",
+      "DAX",
+    ],
+    results: [
+      { value: "80 / 18 / 2", label: "loyal / returning / new (%)", note: "loyalty is the dominant segment" },
+      { value: "$59.49", label: "subscriber spend per purchase", note: "vs. $59.87 for non-subscribers \u2014 no uplift" },
+      { value: "68%", label: "of revenue from male customers", note: "$157.9K vs. $75.2K \u2014 but see the caveat" },
+    ],
+    businessImpact:
+      "The subscription finding is the one that changes a decision: subscribers spend essentially the same per purchase as everyone else ($59.49 vs. $59.87), so the programme cannot be justified on basket size and needs a different rationale. The gender split is deliberately reported with its caveat attached \u2014 every discounted purchase in this dataset was made by a male customer, so discount effect and gender effect cannot be separated, and any targeting decision drawn from that cut would be unsound. Saying so is the analysis; reporting the 68% alone would have been the mistake.",
+    links: {
+      github:
+        "https://github.com/VikhyatKoppalgithub/customer-trends-data-analysis-SQL-Python-PowerBI",
     },
   },
 
